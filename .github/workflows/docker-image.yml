@@ -26,7 +26,7 @@ jobs:
     - name: Install dependencies and run tests
       run: |
         pip install -r requirements.txt
-        pytest
+        PYTHONPATH=. pytest
     
     - name: Build and push to GHCR
       if: github.event_name == 'push' && github.ref == 'refs/heads/main'
